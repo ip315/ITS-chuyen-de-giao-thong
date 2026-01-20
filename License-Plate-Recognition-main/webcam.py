@@ -17,11 +17,14 @@ yolo_license_plate.conf = 0.60
 prev_frame_time = 0
 new_frame_time = 0
 
-vid = cv2.VideoCapture(1)
+vid = cv2.VideoCapture(0)  # Changed camera index to 0
 # vid = cv2.VideoCapture("1.mp4")
 while(True):
     ret, frame = vid.read()
-    
+    if not ret or frame is None:
+        print("Error: Unable to read frame from camera. Please check your camera connection.")
+        break
+
     plates = yolo_LP_detect(frame, size=640)
     list_plates = plates.pandas().xyxy[0].values.tolist()
     list_read_plates = set()
